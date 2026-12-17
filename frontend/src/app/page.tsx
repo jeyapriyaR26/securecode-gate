@@ -63,6 +63,7 @@ export default function Home() {
 };
 const [findings, setFindings] = useState<Finding[]>([]);
 const [scanHistory, setScanHistory] = useState<ScanHistory[]>([]);
+const [showAllHistory, setShowAllHistory] = useState(false);
 const [scanStatus, setScanStatus] = useState("idle");
 const [totalScans, setTotalScans] = useState(0);
 const [activities, setActivities] = useState<
@@ -521,12 +522,23 @@ useEffect(() => {
                   <h3 className="font-semibold">Recent Activity</h3>
                   <p className="mt-1 text-sm text-slate-500">Latest workspace events</p>
                 </div>
-                <span className="text-xs text-slate-500">Scan history</span>
+                <button
+                  type="button"
+                  onClick={() => setShowAllHistory((current) => !current)}
+                  disabled={scanHistory.length <= 5}
+                  className="rounded-lg border border-cyan-400/30 px-3 py-2 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-400/10 disabled:cursor-default disabled:border-white/10 disabled:text-slate-500 disabled:hover:bg-transparent"
+                >
+                  {scanHistory.length <= 5
+                    ? `All ${scanHistory.length} scans shown`
+                    : showAllHistory
+                    ? "Show less"
+                    : `View all ${scanHistory.length} scans`}
+                </button>
               </div>
 
 
 {scanHistory.length > 0 ? (
-  scanHistory.map((scan) => (
+  (showAllHistory ? scanHistory : scanHistory.slice(0, 5)).map((scan) => (
     <div
       key={scan.id}
       className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-4"
